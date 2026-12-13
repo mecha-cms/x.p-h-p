@@ -1,22 +1,26 @@
-aaa
+asdf
 
-<?= date('Y-m-d H:i:s'); ?>
+<?= ($s = date('Y-m-d H:i:s')) . "\n"; ?>
 
-aaa
+asdf
 
 <?php
 
-echo 'aaa (from PHP)';
+echo 'asdf (from PHP)' . "\n";
 
 ?>
 
-aaa
+asdf
 
-<?= 'aaa <?php asdf; ?>'; ?>
+<?= 'asdf <?php asdf; ?>' . "\n"; ?>
 
-<?= "aaa <?php asdf; ?>"; ?>
+<?= "asdf <?php asdf; ?>\n"; ?>
 
-<?= 'aaa <?= \'aaa\'; ?>'; ?>
+<?= 'asdf <?= \'asdf\'; ?>' . "\n"; ?>
+
+asdf
+
+Reuse variable: <?= $s . "\n"; ?>
 
 <?php
 
