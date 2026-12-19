@@ -1,7 +1,13 @@
 <?php namespace x\p_h_p;
 
+use Hook;
+use ParseError;
+use const D, TEST;
+use function _hit;
+use function defined, is_file, ob_get_clean, ob_start, strpos;
+
 function page__content($content) {
-    if (!$content || false === \strpos($content, '<?')) {
+    if (!$content || false === strpos($content, '<?')) {
         return $content;
     }
     $type = $this->type();
@@ -16,7 +22,7 @@ function page__content($content) {
     ) {
         return $content;
     }
-    \ob_start();
+    ob_start();
     try {
         /*
          * `eval()` starts in PHP mode, as if the string were already inside a `<?php … ?>` block. A leading `<?=` or
@@ -25,24 +31,24 @@ function page__content($content) {
          * treated as inline HTML until the next `<?=` or `<?php` opening tag.
          */
         eval('?>' . $content);
-    } catch (\ParseError $e) {
+    } catch (ParseError $e) {
         echo '<p aria-live="assertive" role="alert">' . $e . '</p>';
     }
-    return "" !== ($s = \ob_get_clean()) ? $s : null;
+    return "" !== ($s = ob_get_clean()) ? $s : null;
 }
 
 function page__description($description) {
-    return \hit(__NAMESPACE__ . "\\page__content", [$description], $this);
+    return _hit(page__content(...), [$description], $this);
 }
 
 function page__title($title) {
-    return \hit(__NAMESPACE__ . "\\page__content", [$title], $this);
+    return _hit(page__content(...), [$title], $this);
 }
 
-\Hook::set('page.content', __NAMESPACE__ . "\\page__content", 2);
-\Hook::set('page.description', __NAMESPACE__ . "\\page__description", 2);
-\Hook::set('page.title', __NAMESPACE__ . "\\page__title", 2);
+Hook::set('page.content', page__content(...), 2);
+Hook::set('page.description', page__description(...), 2);
+Hook::set('page.title', page__title(...), 2);
 
-if (\defined("\\TEST") && 'x.p-h-p' === \TEST && \is_file($test = __DIR__ . \D . 'test.php')) {
+if (defined('TEST') && 'x.p-h-p' === TEST && is_file($test = __DIR__ . D . 'test.php')) {
     require $test;
 }
